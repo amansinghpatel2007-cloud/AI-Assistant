@@ -1,12 +1,13 @@
 import time
 import requests
 import streamlit as st
+import streamlit.components.v1 as components
 from google import genai
 from google.genai import types
 from google.genai.errors import ServerError
 
 # 1. Page Configuration
-st.set_page_config(page_title="AI Assistant", page_icon="🔵", layout="centered")
+st.set_page_config(page_title="AI Assistant", page_icon="🔮", layout="centered")
 
 # Hide default Streamlit menu/footer clutter
 st.markdown("""
@@ -77,7 +78,7 @@ with st.sidebar:
         st.session_state.messages = []
         st.rerun()
 
-# 6. Exact Color-Matched ElevenLabs Pine & Sage Fluid Orb
+# 6. Matte Slate-Indigo & Frosted Periwinkle Fluid Orb + Quick Prompts
 components.html("""
 <style>
   html, body {
@@ -96,10 +97,10 @@ components.html("""
     height: 84px;
     border-radius: 50%;
     overflow: hidden;
-    background: #14362b;
+    background: #161b33;
     box-shadow:
-      inset 0 2px 6px rgba(126, 176, 153, 0.35),
-      inset 0 -8px 16px rgba(8, 24, 19, 0.85);
+      inset 0 2px 6px rgba(133, 152, 204, 0.35),
+      inset 0 -8px 16px rgba(10, 13, 28, 0.85);
   }
   canvas {
     width: 100%;
@@ -107,7 +108,7 @@ components.html("""
     display: block;
     border-radius: 50%;
   }
-  /* Subtle matte film-grain texture & soft spherical shading matching ElevenLabs */
+  /* Subtle matte film-grain texture & soft spherical shading */
   #orb-texture {
     position: absolute;
     inset: 0;
@@ -122,52 +123,44 @@ components.html("""
     inset: 0;
     border-radius: 50%;
     pointer-events: none;
-    background: radial-gradient(circle at 48% 45%, transparent 56%, rgba(11, 33, 26, 0.62) 100%);
+    background: radial-gradient(circle at 48% 45%, transparent 56%, rgba(12, 16, 34, 0.62) 100%);
   }
 </style>
 
 <div id="orb-wrap">
-  <canvas id="eleven-orb" width="168" height="168"></canvas>
+  <canvas id="assistant-orb" width="168" height="168"></canvas>
   <div id="orb-texture"></div>
   <div id="orb-rim"></div>
 </div>
 
 <script>
 (function() {
-  const canvas = document.getElementById("eleven-orb");
+  const canvas = document.getElementById("assistant-orb");
   const ctx = canvas.getContext("2d");
   const w = canvas.width;
   const h = canvas.height;
   const cx = w / 2;
   const cy = h / 2;
 
-  window.parent.voiceOrbSpeaking = false;
-
   let angle = 0;
-  let speed = 0.015;
+  const speed = 0.015;
 
   function drawOrb() {
-    const targetSpeed = window.parent.voiceOrbSpeaking ? 0.085 : 0.015;
-    speed += (targetSpeed - speed) * 0.08;
     angle += speed;
 
-    // 1. Deep muted spruce base (#163a2e) from your screenshot
+    // 1. Deep muted twilight-indigo base (#161b33)
     ctx.globalCompositeOperation = "source-over";
-    ctx.fillStyle = "#163a2e";
+    ctx.fillStyle = "#161b33";
     ctx.fillRect(0, 0, w, h);
 
-    // 2. Silky folded pine & frosted-sage ribbons (no harsh neon, no black sides)
+    // 2. Silky folded slate-blue & frosted-periwinkle ribbons
     ctx.globalCompositeOperation = "screen";
 
     const waves = [
-      // Broad muted pine-emerald body (#265845)
-      { rOffset: 22, radius: 74, phase: 0.2,         color1: "rgba(38, 88, 69, 0.85)",   color2: "rgba(22, 58, 46, 0)" },
-      // Mid spruce-jade silk fold (#3a765e)
-      { rOffset: 28, radius: 64, phase: 2.0,         color1: "rgba(58, 118, 94, 0.72)",  color2: "rgba(38, 88, 69, 0)" },
-      // Soft silvery-sage highlight sweep (#7eb099) like the right/left folds in your image
-      { rOffset: 34, radius: 52, phase: 3.8,         color1: "rgba(126, 176, 153, 0.52)", color2: "rgba(58, 118, 94, 0)" },
-      // Counter-drifting shadow fold (#0e2920) for organic depth
-      { rOffset: 26, radius: 58, phase: 5.1, dir: -1, color1: "rgba(20, 54, 43, 0.75)",  color2: "rgba(14, 41, 32, 0)" }
+      { rOffset: 22, radius: 74, phase: 0.2,         color1: "rgba(40, 52, 92, 0.85)",    color2: "rgba(22, 27, 51, 0)" },
+      { rOffset: 28, radius: 64, phase: 2.0,         color1: "rgba(67, 86, 140, 0.72)",   color2: "rgba(40, 52, 92, 0)" },
+      { rOffset: 34, radius: 52, phase: 3.8,         color1: "rgba(133, 152, 204, 0.52)", color2: "rgba(67, 86, 140, 0)" },
+      { rOffset: 26, radius: 58, phase: 5.1, dir: -1, color1: "rgba(26, 33, 64, 0.75)",   color2: "rgba(15, 19, 40, 0)" }
     ];
 
     waves.forEach((wv) => {
@@ -194,6 +187,24 @@ components.html("""
 })();
 </script>
 """, height=115)
+
+quick_prompt = None
+if not st.session_state.messages:
+    st.markdown(
+        "<p style='text-align: center; color: gray;'>Ask in English or Hindi</p>",
+        unsafe_allow_html=True
+    )
+    
+    col1, col2, col3 = st.columns(3)
+    with col1:
+        if st.button("🌤️ Bhopal Weather", use_container_width=True):
+            quick_prompt = "भोपाल का मौसम कैसा है?"
+    with col2:
+        if st.button("🇮🇳 हिंदी में बात करें", use_container_width=True):
+            quick_prompt = "नमस्ते! तुम मेरी क्या मदद कर सकते हो?"
+    with col3:
+        if st.button("💡 Tell a fun fact", use_container_width=True):
+            quick_prompt = "Tell me an interesting science fact."
 
 # 7. Display Chat History
 for msg in st.session_state.messages:
