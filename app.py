@@ -115,35 +115,35 @@ st.markdown("""
         margin: 1.5rem auto 1.5rem auto;
         border-radius: 50%;
         overflow: hidden;
-        background: #030614;
+        background: #02040a;
         box-shadow:
-            inset 0 2px 6px rgba(186, 230, 253, 0.55),
-            inset 0 -10px 18px rgba(0, 0, 0, 0.96),
-            inset 4px 0 12px rgba(139, 92, 246, 0.4);
+            inset 0 2px 5px rgba(56, 189, 248, 0.35),
+            inset 0 -12px 22px rgba(0, 0, 0, 0.98),
+            inset 4px 0 14px rgba(76, 29, 149, 0.55);
         animation: morphLiquid 10s ease-in-out infinite;
     }
-    /* Tri-color aurora plasma (Electric Cyan + Royal Blue + Neon Violet) */
+    /* Deep saturated plasma (Rich Ocean Teal + Deep Cobalt + Dark Royal Violet) */
     #assistant-orb::before {
         content: "";
         position: absolute;
         inset: -35%;
         background:
-            radial-gradient(circle at 25% 30%, #38bdf8 0%, transparent 52%),
-            radial-gradient(circle at 75% 65%, #a855f7 0%, transparent 55%),
-            radial-gradient(circle at 50% 80%, #2563eb 0%, transparent 60%);
+            radial-gradient(circle at 25% 30%, #0284c7 0%, transparent 48%),
+            radial-gradient(circle at 75% 65%, #581c87 0%, transparent 52%),
+            radial-gradient(circle at 50% 80%, #1e3a8a 0%, transparent 58%);
         background-size: 160% 160%;
         filter: blur(8px);
         animation: auroraDrift 8s ease-in-out infinite;
     }
-    /* Crisp glass specular highlight & inner depth ring */
+    /* Subtle glass reflection & heavy obsidian edge vignette */
     #assistant-orb::after {
         content: "";
         position: absolute;
         inset: 0;
         border-radius: inherit;
         background:
-            radial-gradient(circle at 32% 24%, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0.12) 22%, transparent 50%),
-            radial-gradient(circle at 50% 50%, transparent 58%, rgba(2, 6, 23, 0.85) 100%);
+            radial-gradient(circle at 32% 24%, rgba(224, 242, 254, 0.32) 0%, rgba(56, 189, 248, 0.08) 22%, transparent 48%),
+            radial-gradient(circle at 50% 50%, transparent 48%, rgba(1, 2, 6, 0.92) 100%);
     }
     </style>
     <div style="width: 100%; display: flex; justify-content: center;">
