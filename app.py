@@ -77,77 +77,123 @@ with st.sidebar:
         st.session_state.messages = []
         st.rerun()
 
-# 6. Centered Rotating Fluid Orb & Quick Prompts
-st.markdown("""
-    <style>
-    @keyframes swirlClockwise {
-        0% { transform: rotate(0deg) scale(1.06); }
-        50% { transform: rotate(180deg) scale(1.16); }
-        100% { transform: rotate(360deg) scale(1.06); }
-    }
-    @keyframes swirlCounter {
-        0% { transform: rotate(360deg) scale(1.12); }
-        50% { transform: rotate(180deg) scale(1.02); }
-        100% { transform: rotate(0deg) scale(1.12); }
-    }
-    #assistant-orb {
-        position: relative;
-        width: 72px;
-        height: 72px;
-        margin: 1.5rem auto 1.5rem auto;
-        border-radius: 50%;
-        overflow: hidden;
-        background: #030712;
-        box-shadow: inset 0 2px 5px rgba(125, 211, 252, 0.35), inset 0 -8px 16px rgba(0, 0, 0, 0.96);
-    }
-    /* Deep indigo and cobalt fluid base */
-    #assistant-orb::before {
-        content: "";
-        position: absolute;
-        inset: -30%;
-        background: conic-gradient(
-            from 0deg,
-            #030712 0%,
-            #1e1b4b 25%,
-            #1d4ed8 48%,
-            #38bdf8 58%,
-            #312e81 76%,
-            #030712 100%
-        );
-        filter: blur(7px);
-        animation: swirlClockwise 9s linear infinite;
-    }
-    /* Secondary sapphire wave + glass highlight */
-    #assistant-orb::after {
-        content: "";
-        position: absolute;
-        inset: -15%;
-        border-radius: 50%;
-        background:
-            radial-gradient(circle at 30% 25%, rgba(186, 230, 253, 0.28) 0%, transparent 42%),
-            conic-gradient(from 180deg, rgba(3, 7, 18, 0.7) 0%, rgba(37, 99, 235, 0.55) 40%, rgba(30, 27, 75, 0.8) 75%, rgba(3, 7, 18, 0.7) 100%);
-        filter: blur(5px);
-        animation: swirlCounter 12s linear infinite;
-    }
-    </style>
-    <div style="width: 100%; display: flex; justify-content: center;">
-        <div id="assistant-orb"></div>
-    </div>
-""", unsafe_allow_html=True)
+# 6. Exact Color-Matched ElevenLabs Pine & Sage Fluid Orb
+components.html("""
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 110px;
+    overflow: hidden;
+  }
+  #orb-wrap {
+    position: relative;
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #14362b;
+    box-shadow:
+      inset 0 2px 6px rgba(126, 176, 153, 0.35),
+      inset 0 -8px 16px rgba(8, 24, 19, 0.85);
+  }
+  canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    border-radius: 50%;
+  }
+  /* Subtle matte film-grain texture & soft spherical shading matching ElevenLabs */
+  #orb-texture {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    pointer-events: none;
+    opacity: 0.22;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://w3.org id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  }
+  #orb-rim {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(circle at 48% 45%, transparent 56%, rgba(11, 33, 26, 0.62) 100%);
+  }
+</style>
 
-quick_prompt = None
-if not st.session_state.messages:
-    st.markdown("<p style='text-align: center; color: gray;'>Ask in English or Hindi</p>", unsafe_allow_html=True)
-    col1, col2, col3 = st.columns(3)
-    with col1:
-        if st.button("🌤️ Bhopal Weather", use_container_width=True):
-            quick_prompt = "भोपाल का मौसम कैसा है?"
-    with col2:
-        if st.button("🇮🇳 हिंदी में बात करें", use_container_width=True):
-            quick_prompt = "नमस्ते! तुम मेरी क्या मदद कर सकते हो?"
-    with col3:
-        if st.button("💡 Tell a fun fact", use_container_width=True):
-            quick_prompt = "Tell me an interesting science fact."
+<div id="orb-wrap">
+  <canvas id="eleven-orb" width="168" height="168"></canvas>
+  <div id="orb-texture"></div>
+  <div id="orb-rim"></div>
+</div>
+
+<script>
+(function() {
+  const canvas = document.getElementById("eleven-orb");
+  const ctx = canvas.getContext("2d");
+  const w = canvas.width;
+  const h = canvas.height;
+  const cx = w / 2;
+  const cy = h / 2;
+
+  window.parent.voiceOrbSpeaking = false;
+
+  let angle = 0;
+  let speed = 0.015;
+
+  function drawOrb() {
+    const targetSpeed = window.parent.voiceOrbSpeaking ? 0.085 : 0.015;
+    speed += (targetSpeed - speed) * 0.08;
+    angle += speed;
+
+    // 1. Deep muted spruce base (#163a2e) from your screenshot
+    ctx.globalCompositeOperation = "source-over";
+    ctx.fillStyle = "#163a2e";
+    ctx.fillRect(0, 0, w, h);
+
+    // 2. Silky folded pine & frosted-sage ribbons (no harsh neon, no black sides)
+    ctx.globalCompositeOperation = "screen";
+
+    const waves = [
+      // Broad muted pine-emerald body (#265845)
+      { rOffset: 22, radius: 74, phase: 0.2,         color1: "rgba(38, 88, 69, 0.85)",   color2: "rgba(22, 58, 46, 0)" },
+      // Mid spruce-jade silk fold (#3a765e)
+      { rOffset: 28, radius: 64, phase: 2.0,         color1: "rgba(58, 118, 94, 0.72)",  color2: "rgba(38, 88, 69, 0)" },
+      // Soft silvery-sage highlight sweep (#7eb099) like the right/left folds in your image
+      { rOffset: 34, radius: 52, phase: 3.8,         color1: "rgba(126, 176, 153, 0.52)", color2: "rgba(58, 118, 94, 0)" },
+      // Counter-drifting shadow fold (#0e2920) for organic depth
+      { rOffset: 26, radius: 58, phase: 5.1, dir: -1, color1: "rgba(20, 54, 43, 0.75)",  color2: "rgba(14, 41, 32, 0)" }
+    ];
+
+    waves.forEach((wv) => {
+      const dir = wv.dir || 1;
+      const a = angle * dir + wv.phase;
+      const wobble = Math.sin(angle * 1.5 + wv.phase) * 7;
+      const x = cx + Math.cos(a) * (wv.rOffset + wobble);
+      const y = cy + Math.sin(a) * (wv.rOffset + wobble);
+
+      const grad = ctx.createRadialGradient(x, y, 8, x, y, wv.radius);
+      grad.addColorStop(0, wv.color1);
+      grad.addColorStop(1, wv.color2);
+
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(x, y, wv.radius, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    requestAnimationFrame(drawOrb);
+  }
+
+  drawOrb();
+})();
+</script>
+""", height=115)
 
 # 7. Display Chat History
 for msg in st.session_state.messages:
