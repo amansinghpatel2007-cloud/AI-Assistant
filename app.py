@@ -150,16 +150,20 @@ components.html("""
     angle += speed;
 
     ctx.globalCompositeOperation = "source-over";
-    ctx.fillStyle = "#2b160a";
+    ctx.fillStyle = "#260e13";
     ctx.fillRect(0, 0, w, h);
 
     ctx.globalCompositeOperation = "screen";
 
     const waves = [
-      { rOffset: 22, radius: 74, phase: 0.2,         color1: "rgba(102, 48, 18, 0.85)",    color2: "rgba(43, 22, 10, 0)" },
-      { rOffset: 28, radius: 64, phase: 2.0,         color1: "rgba(168, 82, 32, 0.72)",    color2: "rgba(102, 48, 18, 0)" },
-      { rOffset: 34, radius: 52, phase: 3.8,         color1: "rgba(224, 148, 92, 0.54)",   color2: "rgba(168, 82, 32, 0)" },
-      { rOffset: 26, radius: 58, phase: 5.1, dir: -1, color1: "rgba(64, 30, 12, 0.75)",    color2: "rgba(34, 15, 6, 0)" }
+      // Deep crimson-maroon base fold
+      { rOffset: 22, radius: 74, phase: 0.2,         color1: "rgba(118, 36, 54, 0.82)",    color2: "rgba(38, 14, 19, 0)" },
+      // Rich burnt tangerine-orange mid wave
+      { rOffset: 28, radius: 64, phase: 2.0,         color1: "rgba(176, 78, 32, 0.76)",    color2: "rgba(118, 36, 54, 0)" },
+      // Warm sunlit-apricot & amber silk highlight
+      { rOffset: 34, radius: 52, phase: 3.8,         color1: "rgba(228, 152, 92, 0.54)",   color2: "rgba(176, 78, 32, 0)" },
+      // Counter-drifting dark wine-rust shadow fold
+      { rOffset: 26, radius: 58, phase: 5.1, dir: -1, color1: "rgba(74, 24, 32, 0.78)",     color2: "rgba(32, 11, 15, 0)" }
     ];
 
     waves.forEach((wv) => {
