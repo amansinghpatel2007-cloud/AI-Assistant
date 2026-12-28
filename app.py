@@ -90,42 +90,40 @@ st.markdown("""
         50% { transform: rotate(180deg) scale(1.02); }
         100% { transform: rotate(0deg) scale(1.12); }
     }
-    #assistant-orb {
+   #assistant-orb {
         position: relative;
         width: 72px;
         height: 72px;
         margin: 1.5rem auto 1.5rem auto;
         border-radius: 50%;
         overflow: hidden;
-        background: #030712;
-        box-shadow: inset 0 2px 5px rgba(125, 211, 252, 0.35), inset 0 -8px 16px rgba(0, 0, 0, 0.96);
+        background: #090314;
+        box-shadow: inset 0 2px 5px rgba(216, 180, 254, 0.35), inset 0 -8px 16px rgba(0, 0, 0, 0.96);
     }
-    /* Deep indigo and cobalt fluid base */
     #assistant-orb::before {
         content: "";
         position: absolute;
         inset: -30%;
         background: conic-gradient(
             from 0deg,
-            #030712 0%,
-            #1e1b4b 25%,
-            #1d4ed8 48%,
-            #38bdf8 58%,
-            #312e81 76%,
-            #030712 100%
+            #090314 0%,
+            #2e1065 25%,
+            #6d28d9 48%,
+            #a855f7 58%,
+            #3b0764 76%,
+            #090314 100%
         );
         filter: blur(7px);
         animation: swirlClockwise 9s linear infinite;
     }
-    /* Secondary sapphire wave + glass highlight */
     #assistant-orb::after {
         content: "";
         position: absolute;
         inset: -15%;
         border-radius: 50%;
         background:
-            radial-gradient(circle at 30% 25%, rgba(186, 230, 253, 0.28) 0%, transparent 42%),
-            conic-gradient(from 180deg, rgba(3, 7, 18, 0.7) 0%, rgba(37, 99, 235, 0.55) 40%, rgba(30, 27, 75, 0.8) 75%, rgba(3, 7, 18, 0.7) 100%);
+            radial-gradient(circle at 30% 25%, rgba(233, 213, 255, 0.28) 0%, transparent 42%),
+            conic-gradient(from 180deg, rgba(9, 3, 20, 0.7) 0%, rgba(124, 58, 237, 0.55) 40%, rgba(46, 16, 101, 0.8) 75%, rgba(9, 3, 20, 0.7) 100%);
         filter: blur(5px);
         animation: swirlCounter 12s linear infinite;
     }
