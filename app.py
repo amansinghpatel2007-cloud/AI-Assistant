@@ -150,16 +150,16 @@ components.html("""
     angle += speed;
 
     ctx.globalCompositeOperation = "source-over";
-    ctx.fillStyle = "#2b1611";
+    ctx.fillStyle = "#122230";
     ctx.fillRect(0, 0, w, h);
 
     ctx.globalCompositeOperation = "screen";
 
     const waves = [
-      { rOffset: 22, radius: 74, phase: 0.2,         color1: "rgba(84, 42, 31, 0.85)",     color2: "rgba(43, 22, 17, 0)" },
-      { rOffset: 28, radius: 64, phase: 2.0,         color1: "rgba(138, 72, 54, 0.72)",    color2: "rgba(84, 42, 31, 0)" },
-      { rOffset: 34, radius: 52, phase: 3.8,         color1: "rgba(204, 142, 122, 0.52)",  color2: "rgba(138, 72, 54, 0)" },
-      { rOffset: 26, radius: 58, phase: 5.1, dir: -1, color1: "rgba(54, 27, 20, 0.75)",    color2: "rgba(30, 14, 10, 0)" }
+      { rOffset: 22, radius: 74, phase: 0.2,         color1: "rgba(34, 64, 92, 0.85)",     color2: "rgba(18, 34, 48, 0)" },
+      { rOffset: 28, radius: 64, phase: 2.0,         color1: "rgba(58, 102, 140, 0.72)",   color2: "rgba(34, 64, 92, 0)" },
+      { rOffset: 34, radius: 52, phase: 3.8,         color1: "rgba(134, 176, 212, 0.52)",  color2: "rgba(58, 102, 140, 0)" },
+      { rOffset: 26, radius: 58, phase: 5.1, dir: -1, color1: "rgba(22, 42, 60, 0.75)",    color2: "rgba(12, 23, 33, 0)" }
     ];
 
 
