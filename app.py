@@ -79,71 +79,55 @@ with st.sidebar:
 
 # 6. Centered Rotating Fluid Orb & Quick Prompts
 st.markdown("""
-   <style>
-    @keyframes morphLiquid {
-        0%, 100% {
-            border-radius: 50% 50% 50% 50% / 50% 50% 50% 50%;
-            transform: rotate(0deg) scale(1);
-        }
-        33% {
-            border-radius: 54% 46% 52% 48% / 48% 53% 47% 52%;
-            transform: rotate(120deg) scale(1.03);
-        }
-        66% {
-            border-radius: 47% 53% 48% 52% / 53% 47% 52% 48%;
-            transform: rotate(240deg) scale(0.98);
-        }
+    <style>
+    @keyframes swirlClockwise {
+        0% { transform: rotate(0deg) scale(1.06); }
+        50% { transform: rotate(180deg) scale(1.16); }
+        100% { transform: rotate(360deg) scale(1.06); }
     }
-    @keyframes auroraDrift {
-        0% {
-            background-position: 0% 50%, 100% 50%, 50% 0%;
-            transform: rotate(0deg) scale(1.15);
-        }
-        50% {
-            background-position: 100% 50%, 0% 50%, 50% 100%;
-            transform: rotate(180deg) scale(1.25);
-        }
-        100% {
-            background-position: 0% 50%, 100% 50%, 50% 0%;
-            transform: rotate(360deg) scale(1.15);
-        }
+    @keyframes swirlCounter {
+        0% { transform: rotate(360deg) scale(1.12); }
+        50% { transform: rotate(180deg) scale(1.02); }
+        100% { transform: rotate(0deg) scale(1.12); }
     }
     #assistant-orb {
         position: relative;
-        width: 76px;
-        height: 76px;
+        width: 72px;
+        height: 72px;
         margin: 1.5rem auto 1.5rem auto;
         border-radius: 50%;
         overflow: hidden;
-        background: #05010d;
-        box-shadow:
-            inset 0 2px 5px rgba(216, 180, 254, 0.38),
-            inset 0 -12px 22px rgba(0, 0, 0, 0.98),
-            inset 4px 0 14px rgba(134, 25, 143, 0.55);
-        animation: morphLiquid 10s ease-in-out infinite;
+        background: #030712;
+        box-shadow: inset 0 2px 5px rgba(125, 211, 252, 0.35), inset 0 -8px 16px rgba(0, 0, 0, 0.96);
     }
-    /* Deep Royal Violet + Electric Magenta + Midnight Indigo plasma */
+    /* Deep indigo and cobalt fluid base */
     #assistant-orb::before {
         content: "";
         position: absolute;
-        inset: -35%;
-        background:
-            radial-gradient(circle at 25% 30%, #6d28d9 0%, transparent 50%),
-            radial-gradient(circle at 75% 65%, #a21caf 0%, transparent 52%),
-            radial-gradient(circle at 50% 80%, #312e81 0%, transparent 58%);
-        background-size: 160% 160%;
-        filter: blur(8px);
-        animation: auroraDrift 8s ease-in-out infinite;
+        inset: -30%;
+        background: conic-gradient(
+            from 0deg,
+            #030712 0%,
+            #1e1b4b 25%,
+            #1d4ed8 48%,
+            #38bdf8 58%,
+            #312e81 76%,
+            #030712 100%
+        );
+        filter: blur(7px);
+        animation: swirlClockwise 9s linear infinite;
     }
-    /* Subtle lavender-glass highlight & deep obsidian edge vignette */
+    /* Secondary sapphire wave + glass highlight */
     #assistant-orb::after {
         content: "";
         position: absolute;
-        inset: 0;
-        border-radius: inherit;
+        inset: -15%;
+        border-radius: 50%;
         background:
-            radial-gradient(circle at 32% 24%, rgba(243, 232, 255, 0.34) 0%, rgba(168, 85, 247, 0.1) 22%, transparent 48%),
-            radial-gradient(circle at 50% 50%, transparent 48%, rgba(3, 1, 8, 0.92) 100%);
+            radial-gradient(circle at 30% 25%, rgba(186, 230, 253, 0.28) 0%, transparent 42%),
+            conic-gradient(from 180deg, rgba(3, 7, 18, 0.7) 0%, rgba(37, 99, 235, 0.55) 40%, rgba(30, 27, 75, 0.8) 75%, rgba(3, 7, 18, 0.7) 100%);
+        filter: blur(5px);
+        animation: swirlCounter 12s linear infinite;
     }
     </style>
     <div style="width: 100%; display: flex; justify-content: center;">
