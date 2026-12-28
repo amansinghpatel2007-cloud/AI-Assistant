@@ -90,15 +90,15 @@ st.markdown("""
         50% { transform: rotate(180deg) scale(1.02); }
         100% { transform: rotate(0deg) scale(1.12); }
     }
-  #assistant-orb {
+ #assistant-orb {
         position: relative;
         width: 72px;
         height: 72px;
         margin: 1.5rem auto 1.5rem auto;
         border-radius: 50%;
         overflow: hidden;
-        background: #09090b;
-        box-shadow: inset 0 2px 5px rgba(244, 244, 245, 0.35), inset 0 -8px 16px rgba(0, 0, 0, 0.96);
+        background: #120802;
+        box-shadow: inset 0 2px 5px rgba(253, 230, 138, 0.35), inset 0 -8px 16px rgba(0, 0, 0, 0.96);
     }
     #assistant-orb::before {
         content: "";
@@ -106,12 +106,12 @@ st.markdown("""
         inset: -30%;
         background: conic-gradient(
             from 0deg,
-            #09090b 0%,
-            #27272a 25%,
-            #71717a 48%,
-            #e4e4e7 58%,
-            #3f3f46 76%,
-            #09090b 100%
+            #120802 0%,
+            #451a03 25%,
+            #b45309 48%,
+            #f59e0b 58%,
+            #78350f 76%,
+            #120802 100%
         );
         filter: blur(7px);
         animation: swirlClockwise 9s linear infinite;
@@ -122,8 +122,8 @@ st.markdown("""
         inset: -15%;
         border-radius: 50%;
         background:
-            radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.28) 0%, transparent 42%),
-            conic-gradient(from 180deg, rgba(9, 9, 11, 0.7) 0%, rgba(161, 161, 170, 0.55) 40%, rgba(39, 39, 42, 0.8) 75%, rgba(9, 9, 11, 0.7) 100%);
+            radial-gradient(circle at 30% 25%, rgba(254, 243, 199, 0.28) 0%, transparent 42%),
+            conic-gradient(from 180deg, rgba(18, 8, 2, 0.7) 0%, rgba(217, 119, 6, 0.55) 40%, rgba(69, 26, 3, 0.8) 75%, rgba(18, 8, 2, 0.7) 100%);
         filter: blur(5px);
         animation: swirlCounter 12s linear infinite;
     }
