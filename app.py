@@ -78,7 +78,7 @@ with st.sidebar:
         st.session_state.messages = []
         st.rerun()
 
-# 6. Matte Maroon & Tangerine-Orange Mixed Fluid Orb + Quick Prompts
+# 6. Nordic Glacier & Mist Mixed Fluid Orb + Quick Prompts
 import streamlit.components.v1 as components
 
 components.html("""
@@ -150,16 +150,16 @@ components.html("""
     angle += speed;
 
     ctx.globalCompositeOperation = "source-over";
-    ctx.fillStyle = "#260e13";
+    ctx.fillStyle = "#122230";
     ctx.fillRect(0, 0, w, h);
 
     ctx.globalCompositeOperation = "screen";
 
     const waves = [
-      { rOffset: 22, radius: 74, phase: 0.2,         color1: "rgba(118, 36, 54, 0.82)",    color2: "rgba(38, 14, 19, 0)" },
-      { rOffset: 28, radius: 64, phase: 2.0,         color1: "rgba(176, 78, 32, 0.76)",    color2: "rgba(118, 36, 54, 0)" },
-      { rOffset: 34, radius: 52, phase: 3.8,         color1: "rgba(228, 152, 92, 0.54)",   color2: "rgba(176, 78, 32, 0)" },
-      { rOffset: 26, radius: 58, phase: 5.1, dir: -1, color1: "rgba(74, 24, 32, 0.78)",     color2: "rgba(32, 11, 15, 0)" }
+      { rOffset: 22, radius: 74, phase: 0.2,         color1: "rgba(34, 64, 92, 0.85)",     color2: "rgba(18, 34, 48, 0)" },
+      { rOffset: 28, radius: 64, phase: 2.0,         color1: "rgba(58, 102, 140, 0.72)",   color2: "rgba(34, 64, 92, 0)" },
+      { rOffset: 34, radius: 52, phase: 3.8,         color1: "rgba(134, 176, 212, 0.52)",  color2: "rgba(58, 102, 140, 0)" },
+      { rOffset: 26, radius: 58, phase: 5.1, dir: -1, color1: "rgba(22, 42, 60, 0.75)",    color2: "rgba(12, 23, 33, 0)" }
     ];
 
     waves.forEach((wv) => {
