@@ -78,7 +78,9 @@ with st.sidebar:
         st.session_state.messages = []
         st.rerun()
 
-# 6. Matte Slate-Indigo & Frosted Periwinkle Fluid Orb + Quick Prompts
+# 6. Matte Deep Ocean Teal & Seafoam Fluid Orb + Quick Prompts
+import streamlit.components.v1 as components
+
 components.html("""
 <style>
   html, body {
@@ -97,10 +99,10 @@ components.html("""
     height: 84px;
     border-radius: 50%;
     overflow: hidden;
-    background: #161b33;
+    background: #0e242b;
     box-shadow:
-      inset 0 2px 6px rgba(133, 152, 204, 0.35),
-      inset 0 -8px 16px rgba(10, 13, 28, 0.85);
+      inset 0 2px 6px rgba(122, 179, 189, 0.35),
+      inset 0 -8px 16px rgba(6, 17, 21, 0.85);
   }
   canvas {
     width: 100%;
@@ -108,7 +110,6 @@ components.html("""
     display: block;
     border-radius: 50%;
   }
-  /* Subtle matte film-grain texture & soft spherical shading */
   #orb-texture {
     position: absolute;
     inset: 0;
@@ -123,7 +124,7 @@ components.html("""
     inset: 0;
     border-radius: 50%;
     pointer-events: none;
-    background: radial-gradient(circle at 48% 45%, transparent 56%, rgba(12, 16, 34, 0.62) 100%);
+    background: radial-gradient(circle at 48% 45%, transparent 56%, rgba(7, 20, 25, 0.62) 100%);
   }
 </style>
 
@@ -148,19 +149,17 @@ components.html("""
   function drawOrb() {
     angle += speed;
 
-    // 1. Deep muted twilight-indigo base (#161b33)
     ctx.globalCompositeOperation = "source-over";
-    ctx.fillStyle = "#161b33";
+    ctx.fillStyle = "#0e242b";
     ctx.fillRect(0, 0, w, h);
 
-    // 2. Silky folded slate-blue & frosted-periwinkle ribbons
     ctx.globalCompositeOperation = "screen";
 
     const waves = [
-      { rOffset: 22, radius: 74, phase: 0.2,         color1: "rgba(40, 52, 92, 0.85)",    color2: "rgba(22, 27, 51, 0)" },
-      { rOffset: 28, radius: 64, phase: 2.0,         color1: "rgba(67, 86, 140, 0.72)",   color2: "rgba(40, 52, 92, 0)" },
-      { rOffset: 34, radius: 52, phase: 3.8,         color1: "rgba(133, 152, 204, 0.52)", color2: "rgba(67, 86, 140, 0)" },
-      { rOffset: 26, radius: 58, phase: 5.1, dir: -1, color1: "rgba(26, 33, 64, 0.75)",   color2: "rgba(15, 19, 40, 0)" }
+      { rOffset: 22, radius: 74, phase: 0.2,         color1: "rgba(27, 67, 77, 0.85)",    color2: "rgba(14, 36, 43, 0)" },
+      { rOffset: 28, radius: 64, phase: 2.0,         color1: "rgba(45, 106, 118, 0.72)",  color2: "rgba(27, 67, 77, 0)" },
+      { rOffset: 34, radius: 52, phase: 3.8,         color1: "rgba(122, 179, 189, 0.52)", color2: "rgba(45, 106, 118, 0)" },
+      { rOffset: 26, radius: 58, phase: 5.1, dir: -1, color1: "rgba(16, 42, 50, 0.75)",   color2: "rgba(9, 24, 29, 0)" }
     ];
 
     waves.forEach((wv) => {
