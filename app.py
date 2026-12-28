@@ -97,33 +97,35 @@ st.markdown("""
         margin: 1.5rem auto 1.5rem auto;
         border-radius: 50%;
         overflow: hidden;
-        background: #120802;
-        box-shadow: inset 0 2px 5px rgba(253, 230, 138, 0.35), inset 0 -8px 16px rgba(0, 0, 0, 0.96);
+        background: #040b1a;
+        box-shadow: inset 0 2px 6px rgba(125, 211, 252, 0.45), inset 0 -8px 16px rgba(0, 0, 0, 0.95);
     }
+    /* Primary Gemini Live sapphire & electric cyan wave */
     #assistant-orb::before {
         content: "";
         position: absolute;
         inset: -30%;
         background: conic-gradient(
             from 0deg,
-            #120802 0%,
-            #451a03 25%,
-            #b45309 48%,
-            #f59e0b 58%,
-            #78350f 76%,
-            #120802 100%
+            #040b1a 0%,
+            #1e3a8a 24%,
+            #2563eb 46%,
+            #38bdf8 58%,
+            #6366f1 76%,
+            #040b1a 100%
         );
         filter: blur(7px);
         animation: swirlClockwise 9s linear infinite;
     }
+    /* Secondary luminous cyan-blue ribbon + glass highlight */
     #assistant-orb::after {
         content: "";
         position: absolute;
         inset: -15%;
         border-radius: 50%;
         background:
-            radial-gradient(circle at 30% 25%, rgba(254, 243, 199, 0.28) 0%, transparent 42%),
-            conic-gradient(from 180deg, rgba(18, 8, 2, 0.7) 0%, rgba(217, 119, 6, 0.55) 40%, rgba(69, 26, 3, 0.8) 75%, rgba(18, 8, 2, 0.7) 100%);
+            radial-gradient(circle at 30% 25%, rgba(224, 242, 254, 0.35) 0%, transparent 42%),
+            conic-gradient(from 180deg, rgba(4, 11, 26, 0.72) 0%, rgba(14, 165, 233, 0.58) 38%, rgba(99, 102, 241, 0.45) 62%, rgba(4, 11, 26, 0.78) 85%, rgba(4, 11, 26, 0.72) 100%);
         filter: blur(5px);
         animation: swirlCounter 12s linear infinite;
     }
