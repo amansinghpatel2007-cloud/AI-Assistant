@@ -78,7 +78,7 @@ with st.sidebar:
         st.session_state.messages = []
         st.rerun()
 
-# 6. Matte Deep Ocean Teal & Seafoam Fluid Orb + Quick Prompts
+# 6. Matte Maroon & Tangerine-Orange Mixed Fluid Orb + Quick Prompts
 import streamlit.components.v1 as components
 
 components.html("""
@@ -99,10 +99,10 @@ components.html("""
     height: 84px;
     border-radius: 50%;
     overflow: hidden;
-    background: #0e242b;
+    background: #260e13;
     box-shadow:
-      inset 0 2px 6px rgba(122, 179, 189, 0.35),
-      inset 0 -8px 16px rgba(6, 17, 21, 0.85);
+      inset 0 2px 6px rgba(228, 152, 92, 0.35),
+      inset 0 -8px 16px rgba(18, 6, 9, 0.88);
   }
   canvas {
     width: 100%;
@@ -124,7 +124,7 @@ components.html("""
     inset: 0;
     border-radius: 50%;
     pointer-events: none;
-    background: radial-gradient(circle at 48% 45%, transparent 56%, rgba(7, 20, 25, 0.62) 100%);
+    background: radial-gradient(circle at 48% 45%, transparent 56%, rgba(22, 8, 11, 0.62) 100%);
   }
 </style>
 
@@ -156,13 +156,9 @@ components.html("""
     ctx.globalCompositeOperation = "screen";
 
     const waves = [
-      // Deep crimson-maroon base fold
       { rOffset: 22, radius: 74, phase: 0.2,         color1: "rgba(118, 36, 54, 0.82)",    color2: "rgba(38, 14, 19, 0)" },
-      // Rich burnt tangerine-orange mid wave
       { rOffset: 28, radius: 64, phase: 2.0,         color1: "rgba(176, 78, 32, 0.76)",    color2: "rgba(118, 36, 54, 0)" },
-      // Warm sunlit-apricot & amber silk highlight
       { rOffset: 34, radius: 52, phase: 3.8,         color1: "rgba(228, 152, 92, 0.54)",   color2: "rgba(176, 78, 32, 0)" },
-      // Counter-drifting dark wine-rust shadow fold
       { rOffset: 26, radius: 58, phase: 5.1, dir: -1, color1: "rgba(74, 24, 32, 0.78)",     color2: "rgba(32, 11, 15, 0)" }
     ];
 
@@ -208,7 +204,6 @@ if not st.session_state.messages:
     with col3:
         if st.button("💡 Tell a fun fact", use_container_width=True):
             quick_prompt = "Tell me an interesting science fact."
-
 # 7. Display Chat History
 for msg in st.session_state.messages:
     with st.chat_message(msg["role"]):
