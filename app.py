@@ -77,16 +77,68 @@ with st.sidebar:
         st.session_state.messages = []
         st.rerun()
 
-# 6. Welcome Header & Quick Prompts
+# 6. Centered Rotating Fluid Orb & Quick Prompts
+st.markdown("""
+    <style>
+    @keyframes swirlClockwise {
+        0% { transform: rotate(0deg) scale(1.06); }
+        50% { transform: rotate(180deg) scale(1.16); }
+        100% { transform: rotate(360deg) scale(1.06); }
+    }
+    @keyframes swirlCounter {
+        0% { transform: rotate(360deg) scale(1.12); }
+        50% { transform: rotate(180deg) scale(1.02); }
+        100% { transform: rotate(0deg) scale(1.12); }
+    }
+    #assistant-orb {
+        position: relative;
+        width: 72px;
+        height: 72px;
+        margin: 1.5rem auto 1.5rem auto;
+        border-radius: 50%;
+        overflow: hidden;
+        background: #030712;
+        box-shadow: inset 0 2px 5px rgba(125, 211, 252, 0.35), inset 0 -8px 16px rgba(0, 0, 0, 0.96);
+    }
+    /* Deep indigo and cobalt fluid base */
+    #assistant-orb::before {
+        content: "";
+        position: absolute;
+        inset: -30%;
+        background: conic-gradient(
+            from 0deg,
+            #030712 0%,
+            #1e1b4b 25%,
+            #1d4ed8 48%,
+            #38bdf8 58%,
+            #312e81 76%,
+            #030712 100%
+        );
+        filter: blur(7px);
+        animation: swirlClockwise 9s linear infinite;
+    }
+    /* Secondary sapphire wave + glass highlight */
+    #assistant-orb::after {
+        content: "";
+        position: absolute;
+        inset: -15%;
+        border-radius: 50%;
+        background:
+            radial-gradient(circle at 30% 25%, rgba(186, 230, 253, 0.28) 0%, transparent 42%),
+            conic-gradient(from 180deg, rgba(3, 7, 18, 0.7) 0%, rgba(37, 99, 235, 0.55) 40%, rgba(30, 27, 75, 0.8) 75%, rgba(3, 7, 18, 0.7) 100%);
+        filter: blur(5px);
+        animation: swirlCounter 12s linear infinite;
+    }
+    </style>
+    <div style="width: 100%; display: flex; justify-content: center;">
+        <div id="assistant-orb"></div>
+    </div>
+""", unsafe_allow_html=True)
+
+quick_prompt = None
 if not st.session_state.messages:
-    st.markdown("<h2 style='text-align: center; margin-top: 2rem;'>🪄 AI Assistant</h2>", unsafe_allow_html=True)
-    st.markdown(
-        "<p style='text-align: center; color: gray;'>Ask in English or Hindi</p>",
-        unsafe_allow_html=True
-    )
-    
+    st.markdown("<p style='text-align: center; color: gray;'>Ask in English or Hindi</p>", unsafe_allow_html=True)
     col1, col2, col3 = st.columns(3)
-    quick_prompt = None
     with col1:
         if st.button("🌤️ Bhopal Weather", use_container_width=True):
             quick_prompt = "भोपाल का मौसम कैसा है?"
@@ -96,8 +148,6 @@ if not st.session_state.messages:
     with col3:
         if st.button("💡 Tell a fun fact", use_container_width=True):
             quick_prompt = "Tell me an interesting science fact."
-else:
-    quick_prompt = None
 
 # 7. Display Chat History
 for msg in st.session_state.messages:
